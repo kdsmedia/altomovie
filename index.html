@@ -401,9 +401,9 @@
                     <div id="nk-character-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
                 </div>
 
-                <!-- Jumlah Karakter -->
+                <!-- Jumlah Pemeran -->
                 <div class="sm:col-span-2">
-                    <label for="nk-character-count" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Jumlah Karakter</label>
+                    <label for="nk-character-count" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Jumlah Pemeran</label>
                     <input type="number" id="nk-character-count" min="1" max="50" value="3" class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500">
                 </div>
 
@@ -1064,7 +1064,7 @@
                     'Genre: ' + ($('nk-h-genre').value || '-'),
                     'Durasi: ' + minutes + ' menit',
                     'Rasio: ' + (ratio ? ratio.label : '-'),
-                    'Tipe Karakter: ' + ($('nk-h-character').value || '-') + ' (' + count + ' karakter)',
+                    'Tipe Karakter: ' + ($('nk-h-character').value || '-') + ' (' + count + ' pemeran)',
                     'Sumber Karakter: ' + displayLabel('nk-source', $('nk-h-source').value || 'RANDOM'),
                     'Bahasa Dialog: ' + ($('nk-h-language').value || '-'),
                     'Tipe Sinematografi: ' + ($('nk-h-cinematography').value || '-'),
