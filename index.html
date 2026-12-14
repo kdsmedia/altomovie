@@ -397,7 +397,7 @@
             <!-- Estimasi otomatis (tanpa rincian) -->
             <div class="mt-5 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 flex items-center justify-between gap-3">
                 <div class="text-[10px] uppercase tracking-wider text-amber-400/80 font-semibold">Estimasi Biaya Naskah</div>
-                <div id="nk-price" class="text-lg font-black text-amber-400">Rp 27.000</div>
+                <div id="nk-price" class="text-lg font-black text-amber-400">Rp 315.000</div>
             </div>
 
             <button type="submit" class="mt-4 w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
@@ -458,7 +458,9 @@
         ];
 
         const BOOKING_RATE = 22500;
-        const NASKAH_PRICE_PER_SCENE = 300; // Rp 300 per 10 detik (1 scene = 10 detik)
+        const NASKAH_PRICE_PER_SCENE = 300; // Kartun: Rp 300 per 10 detik (1 scene = 10 detik)
+        const NASKAH_PRICE_PER_SCENE_HUMAN = 3500; // Manusia: Rp 3.500 per 10 detik
+        const CARTOON_TYPES = ['Kartun 2D', 'Kartun 3D'];
 
         const $ = (id) => document.getElementById(id);
         const rupiah = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
@@ -526,7 +528,7 @@
             } else if (key === 'minutes') {
                 state.minutes = Number(value) || 0;
                 updateCheckout();
-            } else if (key === 'nk-duration') {
+            } else if (key === 'nk-duration' || key === 'nk-character') {
                 updateNaskah();
             }
         }
@@ -643,8 +645,13 @@
             });
         });
 
+        function naskahRatePerScene() {
+            const character = $('nk-h-character') ? $('nk-h-character').value : '';
+            return CARTOON_TYPES.includes(character) ? NASKAH_PRICE_PER_SCENE : NASKAH_PRICE_PER_SCENE_HUMAN;
+        }
+
         function naskahPrice(minutes) {
-            return sceneOf(minutes) * NASKAH_PRICE_PER_SCENE;
+            return sceneOf(minutes) * naskahRatePerScene();
         }
 
         function updateNaskah() {
