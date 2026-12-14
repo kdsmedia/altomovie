@@ -281,6 +281,7 @@
             <input type="hidden" id="nk-h-duration" value="15">
             <input type="hidden" id="nk-h-ratio" value="LANDSKAP">
             <input type="hidden" id="nk-h-character" value="Live-Action Realistis">
+            <input type="hidden" id="nk-h-source" value="RANDOM">
             <input type="hidden" id="nk-h-language" value="Bahasa Indonesia">
             <input type="hidden" id="nk-h-cinematography" value="Noir &amp; Chiaroscuro">
 
@@ -325,7 +326,7 @@
                 </div>
 
                 <!-- Tipe Karakter -->
-                <div class="relative custom-dd sm:col-span-3" data-dd="nk-character" data-target="nk-h-character">
+                <div class="relative custom-dd sm:col-span-2" data-dd="nk-character" data-target="nk-h-character">
                     <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Karakter (20 Tipe)</label>
                     <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
                         <span class="flex items-center gap-2 truncate">
@@ -338,9 +339,22 @@
                 </div>
 
                 <!-- Jumlah Karakter -->
-                <div class="sm:col-span-3">
+                <div class="sm:col-span-2">
                     <label for="nk-character-count" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Jumlah Karakter</label>
                     <input type="number" id="nk-character-count" min="1" max="50" value="3" class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- Sumber Karakter -->
+                <div class="relative custom-dd sm:col-span-2" data-dd="nk-source" data-target="nk-h-source">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Sumber Karakter</label>
+                    <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-solid fa-user-tag text-amber-500 text-xs dd-icon shrink-0"></i>
+                            <span class="dd-label truncate">Random (dari kami)</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                    </button>
+                    <div id="nk-source-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
                 </div>
 
                 <!-- Bahasa -->
@@ -462,6 +476,11 @@
         const NASKAH_PRICE_PER_SCENE_HUMAN = 3500; // Manusia: Rp 3.500 per 10 detik
         const NASKAH_PRICE_LANDSCAPE_EXTRA = 500; // Landskap: +Rp 500 per 10 detik
         const CARTOON_TYPES = ['Kartun 2D', 'Kartun 3D'];
+        const NASKAH_PRICE_PER_CHARACTER_PRIBADI = 200; // Pribadi: Rp 200 per karakter pemeran
+        const CHARACTER_SOURCES = [
+            { value: 'RANDOM', label: 'Random (dari kami)' },
+            { value: 'PRIBADI', label: 'Pribadi (milik sendiri)' }
+        ];
 
         // Gambar contoh untuk latar minicard, dipilih sesuai kategori produksi
         const CARD_IMAGES = {
@@ -517,6 +536,10 @@
                 const r = RATIOS.find((x) => x.value === value);
                 return r ? r.label : value;
             }
+            if (key === 'nk-source') {
+                const s = CHARACTER_SOURCES.find((x) => x.value === value);
+                return s ? s.label : value;
+            }
             return value;
         }
 
@@ -551,7 +574,7 @@
             } else if (key === 'minutes') {
                 state.minutes = Number(value) || 0;
                 updateCheckout();
-            } else if (key === 'nk-duration' || key === 'nk-character' || key === 'nk-ratio') {
+            } else if (key === 'nk-duration' || key === 'nk-character' || key === 'nk-ratio' || key === 'nk-source') {
                 updateNaskah();
             }
         }
@@ -595,6 +618,7 @@
         populateMenu($('nk-duration-menu'), DURATIONS.map((m) => ({ value: String(m), label: m + ' Menit' })));
         populateMenu($('nk-ratio-menu'), RATIOS.map((r) => ({ value: r.value, label: r.label })));
         populateMenu($('nk-character-menu'), CHARACTER_TYPES.map((c) => ({ value: c, label: c })));
+        populateMenu($('nk-source-menu'), CHARACTER_SOURCES.map((s) => ({ value: s.value, label: s.label })));
         populateMenu($('nk-language-menu'), LANGUAGES.map((l) => ({ value: l, label: l })));
         populateMenu($('nk-cinematography-menu'), CINEMATOGRAPHY.map((c) => ({ value: c, label: c })));
 
@@ -683,8 +707,15 @@
             return base + (ratio === 'LANDSKAP' ? NASKAH_PRICE_LANDSCAPE_EXTRA : 0);
         }
 
+        function naskahCharacterSurcharge() {
+            const source = $('nk-h-source') ? $('nk-h-source').value : 'RANDOM';
+            if (source !== 'PRIBADI') return 0;
+            const count = Number($('nk-character-count') ? $('nk-character-count').value : 0) || 0;
+            return count * NASKAH_PRICE_PER_CHARACTER_PRIBADI;
+        }
+
         function naskahPrice(minutes) {
-            return sceneOf(minutes) * naskahRatePerScene();
+            return sceneOf(minutes) * naskahRatePerScene() + naskahCharacterSurcharge();
         }
 
         function updateNaskah() {
@@ -737,6 +768,7 @@
                     'Durasi: ' + minutes + ' menit',
                     'Rasio: ' + (ratio ? ratio.label : '-'),
                     'Tipe Karakter: ' + ($('nk-h-character').value || '-') + ' (' + count + ' karakter)',
+                    'Sumber Karakter: ' + displayLabel('nk-source', $('nk-h-source').value || 'RANDOM'),
                     'Bahasa Dialog: ' + ($('nk-h-language').value || '-'),
                     'Tipe Sinematografi: ' + ($('nk-h-cinematography').value || '-'),
                     'Ide/Sinopsis: ' + (($('nk-synopsis').value || '').trim() || '-'),
