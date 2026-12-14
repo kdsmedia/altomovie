@@ -476,61 +476,71 @@
     </div>
 
     <!-- Modal Promo Paket -->
-    <div id="promo-modal" class="promo-overlay fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-labelledby="promo-title">
-        <div class="promo-card relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl shadow-black/80 grid md:grid-cols-2">
-            <button type="button" id="close-promo" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-zinc-950/70 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-colors" aria-label="Tutup promo">
-                <i class="fa-solid fa-xmark"></i>
+    <div id="promo-modal" class="promo-overlay fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+        <div class="promo-card relative w-full max-w-3xl max-h-[92vh] overflow-hidden rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl shadow-black/80 grid md:grid-cols-2">
+            <button type="button" id="close-promo" class="absolute top-2.5 right-2.5 z-30 w-8 h-8 rounded-full bg-zinc-950/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-colors" aria-label="Tutup promo">
+                <i class="fa-solid fa-xmark text-sm"></i>
             </button>
 
             <!-- Gambar promo -->
-            <div class="relative h-44 md:h-auto md:min-h-[440px]">
+            <div class="relative h-28 sm:h-32 md:h-auto">
                 <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&q=80&w=800&h=1000" alt="Produksi film sinematik ALTOMEDIA" class="absolute inset-0 h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/30 to-transparent md:bg-gradient-to-r md:from-transparent md:via-zinc-900/20 md:to-zinc-900"></div>
-                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-zinc-950/85 to-transparent hidden md:block"></div>
-                <div class="absolute top-4 left-4 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-zinc-950/70 backdrop-blur border border-white/10 text-[10px] font-bold uppercase tracking-widest text-amber-300">
-                    <i class="fa-solid fa-star text-[9px]"></i> Paket Terlaris
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-zinc-950/85 to-transparent hidden md:block"></div>
+                <div class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-zinc-950/70 backdrop-blur border border-white/10 text-[9px] font-bold uppercase tracking-widest text-amber-300">
+                    <i class="fa-solid fa-star text-[8px]"></i> Paket Terlaris
                 </div>
-                <div class="absolute bottom-4 left-4 right-4 hidden md:block">
-                    <p class="text-white font-extrabold text-xl leading-tight drop-shadow">Produksi sinematik,<br>hasil siap tayang.</p>
+                <div class="absolute bottom-3 left-3 right-3 hidden md:block">
+                    <p class="text-white font-extrabold text-base leading-tight drop-shadow">Produksi sinematik,<br>hasil siap tayang.</p>
                 </div>
             </div>
 
             <!-- Konten promo -->
-            <div class="relative p-6 sm:p-8">
-                <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+            <div class="relative p-4 sm:p-5 md:pr-14 overflow-y-auto max-h-[calc(92vh-8rem)] md:max-h-[92vh]">
+                <span class="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Promo Terbatas
                 </span>
 
-                <h3 id="promo-title" class="mt-4 text-2xl sm:text-3xl font-black text-white leading-tight">
+                <h3 id="promo-title" class="mt-2.5 text-xl sm:text-2xl font-black text-white leading-tight">
                     Paket <span class="text-amber-400">60 Menit</span>
                 </h3>
-                <p class="mt-2 text-sm text-zinc-200 font-semibold">Bonus 1× Revisi Naskah + Konsultasi Kreatif</p>
-                <p class="mt-2 text-xs text-zinc-400 leading-relaxed">Cocok untuk film pendek, company profile, dan drama series. Naskah sinematik, arahan produksi, dan prioritas jadwal.</p>
+                <p class="mt-1 text-xs sm:text-[13px] text-zinc-200 font-semibold">Bonus 1× Revisi Naskah + Konsultasi Kreatif</p>
 
-                <ul class="mt-4 space-y-2 text-xs text-zinc-300">
-                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-amber-400 mt-0.5"></i><span>Naskah sinematik siap produksi</span></li>
-                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-amber-400 mt-0.5"></i><span>Gratis 1× revisi naskah</span></li>
-                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-amber-400 mt-0.5"></i><span>Konsultasi kreatif 30 menit</span></li>
-                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-amber-400 mt-0.5"></i><span>Prioritas jadwal produksi</span></li>
-                </ul>
-
-                <div class="mt-5 flex items-end justify-between gap-3">
-                    <div>
-                        <div class="text-[10px] uppercase tracking-wider text-zinc-500">Mulai dari</div>
-                        <div class="text-2xl font-black text-white">Rp 1.350.000</div>
-                        <div class="text-[10px] text-zinc-500">60 menit • 360 scene</div>
-                    </div>
-                    <div class="text-right">
-                        <div class="text-[10px] font-semibold text-amber-400">Sisa 10 kuota</div>
-                        <div class="text-[10px] text-zinc-500">bulan ini</div>
+                <!-- Countdown 3 jam -->
+                <div class="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/5 px-3 py-2">
+                    <div class="text-[9px] font-bold uppercase tracking-widest text-amber-400/80">Promo berakhir dalam</div>
+                    <div id="promo-timer" class="mt-1 flex items-center gap-1" aria-live="polite">
+                        <span data-unit="h" class="w-8 h-7 rounded-md bg-zinc-950 border border-zinc-800 flex items-center justify-center text-sm font-black text-white tabular-nums">02</span>
+                        <span class="text-amber-400 font-black text-xs">:</span>
+                        <span data-unit="m" class="w-8 h-7 rounded-md bg-zinc-950 border border-zinc-800 flex items-center justify-center text-sm font-black text-white tabular-nums">59</span>
+                        <span class="text-amber-400 font-black text-xs">:</span>
+                        <span data-unit="s" class="w-8 h-7 rounded-md bg-zinc-950 border border-zinc-800 flex items-center justify-center text-sm font-black text-white tabular-nums">59</span>
                     </div>
                 </div>
 
-                <button type="button" id="promo-cta" class="mt-5 w-full py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 hover:-translate-y-0.5 active:translate-y-0">
+                <ul class="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-zinc-300">
+                    <li class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-amber-400 text-[10px]"></i><span>Naskah siap produksi</span></li>
+                    <li class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-amber-400 text-[10px]"></i><span>Gratis 1× revisi</span></li>
+                    <li class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-amber-400 text-[10px]"></i><span>Konsultasi 30 menit</span></li>
+                    <li class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-amber-400 text-[10px]"></i><span>Prioritas jadwal</span></li>
+                </ul>
+
+                <div class="mt-3 flex items-end justify-between gap-2">
+                    <div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-500">Mulai dari</div>
+                        <div class="text-xl font-black text-white">Rp 1.350.000</div>
+                        <div class="text-[9px] text-zinc-500">60 menit • 360 scene</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[9px] font-semibold text-amber-400">Sisa 10 kuota</div>
+                        <div class="text-[9px] text-zinc-500">bulan ini</div>
+                    </div>
+                </div>
+
+                <button type="button" id="promo-cta" class="mt-3.5 w-full py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 hover:-translate-y-0.5 active:translate-y-0">
                     <i class="fa-solid fa-bolt"></i>
                     <span>Ambil Paket 60 Menit</span>
                 </button>
-                <button type="button" id="promo-dismiss" class="mt-2 w-full py-2 text-[11px] font-semibold text-zinc-500 hover:text-zinc-300 transition-colors">Nanti saja</button>
             </div>
         </div>
     </div>
@@ -905,11 +915,54 @@
         // Promo paket
         const promoModal = $('promo-modal');
         const PROMO_SEEN_KEY = 'altomedia_promo_seen';
+        const PROMO_DEADLINE_KEY = 'altomedia_promo_deadline';
+        const PROMO_WINDOW_MS = 3 * 60 * 60 * 1000;
+        let promoDeadlineCache = 0;
+        let promoTimerId = null;
+        function promoDeadline() {
+            const now = Date.now();
+            if (promoDeadlineCache > now) return promoDeadlineCache;
+            let stored = 0;
+            try { stored = parseInt(localStorage.getItem(PROMO_DEADLINE_KEY) || '0', 10); } catch (e) {}
+            if (stored > now) {
+                promoDeadlineCache = stored;
+                return stored;
+            }
+            promoDeadlineCache = now + PROMO_WINDOW_MS;
+            try { localStorage.setItem(PROMO_DEADLINE_KEY, String(promoDeadlineCache)); } catch (e) {}
+            return promoDeadlineCache;
+        }
+        function renderPromoTimer() {
+            const root = $('promo-timer');
+            if (!root) return;
+            const remaining = Math.max(0, promoDeadline() - Date.now());
+            const total = Math.floor(remaining / 1000);
+            const parts = {
+                h: Math.floor(total / 3600),
+                m: Math.floor((total % 3600) / 60),
+                s: total % 60
+            };
+            Object.keys(parts).forEach((unit) => {
+                const el = root.querySelector('[data-unit="' + unit + '"]');
+                if (el) el.textContent = String(parts[unit]).padStart(2, '0');
+            });
+        }
+        function startPromoTimer() {
+            renderPromoTimer();
+            if (!promoTimerId) promoTimerId = setInterval(renderPromoTimer, 1000);
+        }
+        function stopPromoTimer() {
+            if (promoTimerId) {
+                clearInterval(promoTimerId);
+                promoTimerId = null;
+            }
+        }
         function openPromo() {
             if (!promoModal) return;
             promoModal.classList.remove('hidden');
             promoModal.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            startPromoTimer();
             const closeBtn = $('close-promo');
             if (closeBtn) closeBtn.focus({ preventScroll: true });
         }
@@ -918,6 +971,7 @@
             promoModal.classList.add('hidden');
             promoModal.classList.remove('flex');
             document.body.style.overflow = '';
+            stopPromoTimer();
             try { sessionStorage.setItem(PROMO_SEEN_KEY, '1'); } catch (e) {}
         }
         if (promoModal) {
