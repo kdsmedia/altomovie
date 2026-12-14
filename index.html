@@ -46,8 +46,24 @@
         }
         .promo-overlay { animation: promoFade 0.25s ease-out; }
         .promo-card { animation: promoPop 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(14px) scale(0.98); }
+        }
+        @keyframes toastProgress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+        .toast-in { animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+        .toast-out { animation: toastOut 0.3s ease-in forwards; }
+        .toast-progress { animation: toastProgress 4.2s linear forwards; }
         @media (prefers-reduced-motion: reduce) {
             .promo-overlay, .promo-card { animation: none; }
+            .toast-in, .toast-out, .toast-progress { animation: none; }
         }
     </style>
 </head>
@@ -602,6 +618,27 @@
         </div>
     </footer>
 
+    <!-- Notifikasi Pesanan (simulasi) -->
+    <div id="order-toast" class="fixed left-3 right-3 bottom-3 sm:left-5 sm:right-auto sm:bottom-5 sm:w-[340px] z-40 hidden">
+        <div class="relative overflow-hidden flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/95 backdrop-blur-md px-3.5 py-3 shadow-2xl shadow-black/60">
+            <span class="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-500"></span>
+            <div class="relative w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-bag-shopping text-sm"></i>
+                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-zinc-900 flex items-center justify-center">
+                    <i class="fa-solid fa-check text-[7px] text-zinc-950"></i>
+                </span>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div id="toast-phone" class="text-[11px] font-bold text-white truncate">0858xxxxxx41 <span class="font-medium text-zinc-400">telah memesan</span></div>
+                <div id="toast-meta" class="text-[10px] text-zinc-500 truncate mt-0.5">Paket 60 Menit • 2 menit lalu</div>
+            </div>
+            <button type="button" id="toast-close" class="w-6 h-6 rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 flex items-center justify-center shrink-0" aria-label="Hentikan notifikasi">
+                <i class="fa-solid fa-xmark text-[10px]"></i>
+            </button>
+            <span id="toast-progress" class="toast-progress absolute bottom-0 left-0 h-0.5 bg-emerald-500/70"></span>
+        </div>
+    </div>
+
     <!-- Modal Showreel -->
     <div id="showreel-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="relative w-full max-w-3xl rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
@@ -1143,6 +1180,116 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && !promoModal.classList.contains('hidden')) closePromo();
             });
+        }
+
+        // Notifikasi pesanan (simulasi)
+        const ORDER_NOTIFS = [
+            { n: '0858xxxxxx41', p: 'Paket 60 Menit', t: '2 menit lalu' },
+            { n: '0812xxxxxx08', p: 'Paket 30 Menit', t: 'baru saja' },
+            { n: '0813xxxxxx77', p: 'Naskah Kartun 60 Menit', t: '4 menit lalu' },
+            { n: '0821xxxxxx23', p: 'Paket 15 Menit', t: '1 menit lalu' },
+            { n: '0857xxxxxx90', p: 'Paket 45 Menit', t: '6 menit lalu' },
+            { n: '0896xxxxxx15', p: 'Naskah Manusia 30 Menit', t: '3 menit lalu' },
+            { n: '0878xxxxxx62', p: 'Paket 90 Menit', t: '8 menit lalu' },
+            { n: '0819xxxxxx34', p: 'Company Profile 10 Menit', t: '5 menit lalu' },
+            { n: '0838xxxxxx88', p: 'Paket 120 Menit', t: '10 menit lalu' },
+            { n: '0851xxxxxx05', p: 'Iklan Produk 5 Menit', t: '2 menit lalu' },
+            { n: '0895xxxxxx71', p: 'Naskah Drama 45 Menit', t: '7 menit lalu' },
+            { n: '0817xxxxxx49', p: 'Paket 60 Menit', t: '12 menit lalu' },
+            { n: '0831xxxxxx27', p: 'Film Pendek 15 Menit', t: '9 menit lalu' },
+            { n: '0852xxxxxx93', p: 'Paket 20 Menit', t: '4 menit lalu' },
+            { n: '0881xxxxxx56', p: 'Naskah Landskap 20 Menit', t: '11 menit lalu' },
+            { n: '0899xxxxxx12', p: 'Drama Series 30 Menit', t: '6 menit lalu' },
+            { n: '0811xxxxxx84', p: 'Paket 10 Menit', t: '3 menit lalu' },
+            { n: '0822xxxxxx39', p: 'Naskah PRIBADI 60 Menit', t: '15 menit lalu' },
+            { n: '0845xxxxxx67', p: 'Paket 30 Menit', t: '8 menit lalu' },
+            { n: '0861xxxxxx21', p: 'Paket 5 Menit', t: '2 menit lalu' },
+            { n: '0858xxxxxx73', p: 'Paket 45 Menit', t: '18 menit lalu' },
+            { n: '0812xxxxxx55', p: 'Naskah Kartun 30 Menit', t: '5 menit lalu' },
+            { n: '0813xxxxxx19', p: 'Paket 60 Menit', t: '22 menit lalu' },
+            { n: '0821xxxxxx46', p: 'Paket 3 Menit', t: '1 menit lalu' },
+            { n: '0857xxxxxx82', p: 'Naskah Manusia 60 Menit', t: '13 menit lalu' },
+            { n: '0896xxxxxx07', p: 'Paket 15 Menit', t: '4 menit lalu' },
+            { n: '0878xxxxxx64', p: 'Paket 90 Menit', t: '27 menit lalu' },
+            { n: '0819xxxxxx31', p: 'Iklan Produk 5 Menit', t: '7 menit lalu' },
+            { n: '0838xxxxxx98', p: 'Paket 120 Menit', t: '35 menit lalu' },
+            { n: '0851xxxxxx14', p: 'Naskah Landskap 45 Menit', t: '9 menit lalu' },
+            { n: '0895xxxxxx59', p: 'Paket 30 Menit', t: '16 menit lalu' },
+            { n: '0817xxxxxx26', p: 'Company Profile 10 Menit', t: '6 menit lalu' },
+            { n: '0831xxxxxx87', p: 'Paket 60 Menit', t: '42 menit lalu' },
+            { n: '0852xxxxxx03', p: 'Naskah Drama 30 Menit', t: '10 menit lalu' },
+            { n: '0881xxxxxx72', p: 'Paket 45 Menit', t: '20 menit lalu' },
+            { n: '0899xxxxxx48', p: 'Film Pendek 15 Menit', t: '8 menit lalu' },
+            { n: '0811xxxxxx91', p: 'Paket 2 Menit', t: 'baru saja' },
+            { n: '0822xxxxxx35', p: 'Naskah PRIBADI 45 Menit', t: '14 menit lalu' },
+            { n: '0845xxxxxx68', p: 'Paket 20 Menit', t: '5 menit lalu' },
+            { n: '0861xxxxxx24', p: 'Drama Series 30 Menit', t: '11 menit lalu' },
+            { n: '0858xxxxxx57', p: 'Paket 90 Menit', t: '50 menit lalu' },
+            { n: '0812xxxxxx81', p: 'Naskah Kartun 15 Menit', t: '3 menit lalu' },
+            { n: '0813xxxxxx09', p: 'Paket 60 Menit', t: '25 menit lalu' },
+            { n: '0821xxxxxx63', p: 'Iklan Produk 10 Menit', t: '7 menit lalu' },
+            { n: '0857xxxxxx18', p: 'Naskah Manusia 45 Menit', t: '17 menit lalu' },
+            { n: '0896xxxxxx44', p: 'Paket 30 Menit', t: '12 menit lalu' },
+            { n: '0878xxxxxx95', p: 'Paket 120 Menit', t: '38 menit lalu' },
+            { n: '0819xxxxxx52', p: 'Naskah Landskap 60 Menit', t: '21 menit lalu' },
+            { n: '0838xxxxxx76', p: 'Paket 45 Menit', t: '30 menit lalu' },
+            { n: '0851xxxxxx38', p: 'Paket 15 Menit', t: '9 menit lalu' }
+        ];
+        const NOTIF_OFF_KEY = 'altomedia_notif_off';
+        const orderToast = $('order-toast');
+        let orderNotifIndex = 0;
+        let orderNotifTimer = null;
+        let orderNotifHideTimer = null;
+        function showOrderNotif() {
+            if (!orderToast || document.hidden) return;
+            const item = ORDER_NOTIFS[orderNotifIndex % ORDER_NOTIFS.length];
+            orderNotifIndex++;
+            const phone = $('toast-phone');
+            const meta = $('toast-meta');
+            const progress = $('toast-progress');
+            if (phone) phone.innerHTML = item.n + ' <span class="font-medium text-zinc-400">telah memesan</span>';
+            if (meta) meta.textContent = item.p + ' • ' + item.t;
+            orderToast.classList.remove('hidden', 'toast-out');
+            void orderToast.offsetWidth;
+            orderToast.classList.add('toast-in');
+            if (progress) {
+                progress.classList.remove('toast-progress');
+                void progress.offsetWidth;
+                progress.classList.add('toast-progress');
+            }
+            clearTimeout(orderNotifHideTimer);
+            orderNotifHideTimer = setTimeout(hideOrderNotif, 4200);
+        }
+        function hideOrderNotif() {
+            if (!orderToast || orderToast.classList.contains('hidden')) return;
+            orderToast.classList.remove('toast-in');
+            orderToast.classList.add('toast-out');
+            setTimeout(() => {
+                orderToast.classList.add('hidden');
+                orderToast.classList.remove('toast-out');
+            }, 300);
+        }
+        function stopOrderNotifs() {
+            clearInterval(orderNotifTimer);
+            orderNotifTimer = null;
+            clearTimeout(orderNotifHideTimer);
+            hideOrderNotif();
+        }
+        if (orderToast) {
+            let notifOff = false;
+            try { notifOff = sessionStorage.getItem(NOTIF_OFF_KEY) === '1'; } catch (e) {}
+            if (!notifOff) {
+                setTimeout(() => {
+                    showOrderNotif();
+                    orderNotifTimer = setInterval(showOrderNotif, 5000);
+                }, 5000);
+            }
+            if ($('toast-close')) {
+                $('toast-close').addEventListener('click', () => {
+                    try { sessionStorage.setItem(NOTIF_OFF_KEY, '1'); } catch (e) {}
+                    stopOrderNotifs();
+                });
+            }
         }
 
         if ($('year')) $('year').textContent = new Date().getFullYear();
