@@ -326,7 +326,7 @@
 
                 <!-- Tipe Karakter -->
                 <div class="relative custom-dd sm:col-span-3" data-dd="nk-character" data-target="nk-h-character">
-                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Karakter</label>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Karakter (20 Tipe)</label>
                     <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
                         <span class="flex items-center gap-2 truncate">
                             <i class="fa-solid fa-users text-amber-500 text-xs dd-icon shrink-0"></i>
@@ -345,7 +345,7 @@
 
                 <!-- Bahasa -->
                 <div class="relative custom-dd sm:col-span-3" data-dd="nk-language" data-target="nk-h-language">
-                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Bahasa Dialog</label>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Bahasa Dialog (20 Bahasa)</label>
                     <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
                         <span class="flex items-center gap-2 truncate">
                             <i class="fa-solid fa-language text-amber-500 text-xs dd-icon shrink-0"></i>
@@ -394,24 +394,10 @@
                 </div>
             </div>
 
-            <!-- Ringkasan otomatis -->
-            <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="rounded-xl bg-zinc-950/60 border border-zinc-800 px-4 py-3">
-                    <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Jumlah Scene</div>
-                    <div id="nk-scene" class="text-base font-black text-white mt-0.5">90</div>
-                </div>
-                <div class="rounded-xl bg-zinc-950/60 border border-zinc-800 px-4 py-3">
-                    <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Durasi</div>
-                    <div id="nk-dur-label" class="text-base font-black text-white mt-0.5">15 Menit</div>
-                </div>
-                <div class="rounded-xl bg-zinc-950/60 border border-zinc-800 px-4 py-3">
-                    <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Karakter</div>
-                    <div id="nk-char-label" class="text-base font-black text-white mt-0.5">3</div>
-                </div>
-                <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3">
-                    <div class="text-[10px] uppercase tracking-wider text-amber-400/80 font-semibold">Estimasi Biaya Naskah</div>
-                    <div id="nk-price" class="text-base font-black text-amber-400 mt-0.5">Rp 225.000</div>
-                </div>
+            <!-- Estimasi otomatis (tanpa rincian) -->
+            <div class="mt-5 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 flex items-center justify-between gap-3">
+                <div class="text-[10px] uppercase tracking-wider text-amber-400/80 font-semibold">Estimasi Biaya Naskah</div>
+                <div id="nk-price" class="text-lg font-black text-amber-400">Rp 27.000</div>
             </div>
 
             <button type="submit" class="mt-4 w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
@@ -462,7 +448,7 @@
 
         const DURATIONS = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120];
         const GENRES = ['Drama', 'Aksi', 'Horor', 'Komedi', 'Romantis', 'Thriller', 'Misteri', 'Sci-Fi', 'Fantasi', 'Petualangan', 'Dokumenter', 'Biografi', 'Sejarah', 'Perang', 'Olahraga', 'Musikal', 'Animasi', 'Keluarga', 'Religi', 'Satire'];
-        const CHARACTER_TYPES = ['Live-Action Realistis', 'Antihero', 'Protagonis Klasik', 'Antagonis Cerdik', 'Karakter Kompleks', 'Femme Fatale', 'Mentor Bijak', 'Sahabat Setia', 'Rival Ambisius', 'Underdog', 'Villain Psikopatik', 'Pahlawan Tragis', 'Komedian Relief', 'Detektif Jenius', 'Penjahat Simpatik', 'Karakter Anak', 'Karakter Senior', 'Pasangan Romantis', 'Karakter Misterius', 'Karakter Supernatural'];
+        const CHARACTER_TYPES = ['Live-Action Realistis', 'Kartun 2D', 'Kartun 3D', 'Antihero', 'Protagonis Klasik', 'Antagonis Cerdik', 'Femme Fatale', 'Mentor Bijak', 'Sahabat Setia', 'Rival Ambisius', 'Underdog', 'Villain Psikopatik', 'Pahlawan Tragis', 'Komedian Relief', 'Detektif Jenius', 'Penjahat Simpatik', 'Karakter Anak', 'Karakter Senior', 'Karakter Misterius', 'Karakter Supernatural'];
         const LANGUAGES = ['Bahasa Indonesia', 'Bahasa Inggris', 'Bahasa Jawa', 'Bahasa Sunda', 'Bahasa Bali', 'Bahasa Batak', 'Bahasa Minang', 'Bahasa Bugis', 'Bahasa Banjar', 'Bahasa Madura', 'Bahasa Betawi', 'Bahasa Palembang', 'Bahasa Aceh', 'Bahasa Lampung', 'Bahasa Papua', 'Bahasa Dayak', 'Bahasa Toraja', 'Bahasa Nias', 'Bahasa Tionghoa', 'Bahasa Arab'];
         const CINEMATOGRAPHY = ['Noir & Chiaroscuro', 'Sinematik Natural', 'Neon Cyberpunk', 'Vintage 35mm', 'Dokumenter Handheld', 'Epic Wide Shot', 'Close-up Intim', 'High Contrast B&W', 'Golden Hour', 'Tone Pastel', 'Horor Gelap', 'Aksi Dinamis', 'Musikal Berwarna', 'Sci-Fi Futuristik', 'Fantasi Surealis', 'Drama Minimalis', 'Romantis Lembut', 'Thriller Tegang', 'Western Klasik', 'Animasi Stylized'];
         const RATIOS = [
@@ -472,7 +458,7 @@
         ];
 
         const BOOKING_RATE = 22500;
-        const NASKAH_RATE = 15000;
+        const NASKAH_PRICE_PER_SCENE = 300; // Rp 300 per 10 detik (1 scene = 10 detik)
 
         const $ = (id) => document.getElementById(id);
         const rupiah = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
@@ -514,7 +500,7 @@
             return id ? $(id) : null;
         }
 
-        function selectOption(dd, value) {
+        function applySelection(dd, value) {
             const labelEl = dd.querySelector('.dd-label');
             if (labelEl) labelEl.textContent = displayLabel(dd.dataset.dd, value);
             dd.querySelectorAll('.dd-option').forEach((o) => {
@@ -524,9 +510,24 @@
                 if (c) c.classList.toggle('hidden', !active);
             });
             const input = targetInput(dd);
-            if (input) {
-                input.value = value;
-                input.dispatchEvent(new Event('change', { bubbles: true }));
+            if (input) input.value = value;
+        }
+
+        function handleChange(key, value) {
+            if (key === 'category') {
+                state.category = value;
+                updateToggles();
+                renderCatalog();
+                updateCheckout();
+            } else if (key === 'orientation') {
+                state.orientation = value;
+                updateToggles();
+                updateCheckout();
+            } else if (key === 'minutes') {
+                state.minutes = Number(value) || 0;
+                updateCheckout();
+            } else if (key === 'nk-duration') {
+                updateNaskah();
             }
         }
 
@@ -553,7 +554,8 @@
                 const opt = e.target.closest('.dd-option');
                 if (!opt) return;
                 e.stopPropagation();
-                selectOption(dd, opt.dataset.value);
+                applySelection(dd, opt.dataset.value);
+                handleChange(dd.dataset.dd, opt.dataset.value);
                 closeAllMenus();
             });
         });
@@ -618,9 +620,9 @@
                     '</div>' +
                     '<div class="text-[11px] font-bold text-amber-400">' + rupiah(m * BOOKING_RATE) + '</div>';
                 card.addEventListener('click', () => {
-                    state.minutes = m;
                     const dd = document.querySelector('.custom-dd[data-dd="minutes"]');
-                    if (dd) selectOption(dd, String(m)); else updateCheckout();
+                    if (dd) applySelection(dd, String(m));
+                    handleChange('minutes', String(m));
                 });
                 grid.appendChild(card);
             });
@@ -628,44 +630,26 @@
 
         document.querySelectorAll('.cat-prod-btn').forEach((b) => {
             b.addEventListener('click', () => {
-                state.category = b.dataset.cat;
-                updateToggles();
                 const dd = document.querySelector('.custom-dd[data-dd="category"]');
-                if (dd) selectOption(dd, state.category);
-                renderCatalog();
-                updateCheckout();
+                if (dd) applySelection(dd, b.dataset.cat);
+                handleChange('category', b.dataset.cat);
             });
         });
         document.querySelectorAll('.ori-prod-btn').forEach((b) => {
             b.addEventListener('click', () => {
-                state.orientation = b.dataset.ori;
-                updateToggles();
                 const dd = document.querySelector('.custom-dd[data-dd="orientation"]');
-                if (dd) selectOption(dd, state.orientation);
-                updateCheckout();
+                if (dd) applySelection(dd, b.dataset.ori);
+                handleChange('orientation', b.dataset.ori);
             });
         });
 
-        ['form-category', 'form-orientation', 'form-minutes'].forEach((id) => {
-            const el = $(id);
-            if (!el) return;
-            el.addEventListener('change', () => {
-                if (id === 'form-category') state.category = el.value;
-                if (id === 'form-orientation') state.orientation = el.value;
-                if (id === 'form-minutes') state.minutes = Number(el.value) || 0;
-                updateToggles();
-                if (id === 'form-category') renderCatalog();
-                updateCheckout();
-            });
-        });
+        function naskahPrice(minutes) {
+            return sceneOf(minutes) * NASKAH_PRICE_PER_SCENE;
+        }
 
         function updateNaskah() {
             const minutes = Number($('nk-h-duration').value) || 0;
-            const count = Number($('nk-character-count').value) || 0;
-            if ($('nk-scene')) $('nk-scene').textContent = sceneOf(minutes);
-            if ($('nk-dur-label')) $('nk-dur-label').textContent = minutes + ' Menit';
-            if ($('nk-char-label')) $('nk-char-label').textContent = count;
-            if ($('nk-price')) $('nk-price').textContent = rupiah(minutes * NASKAH_RATE);
+            if ($('nk-price')) $('nk-price').textContent = rupiah(naskahPrice(minutes));
         }
         if ($('nk-h-duration')) $('nk-h-duration').addEventListener('change', updateNaskah);
         if ($('nk-character-count')) {
@@ -710,7 +694,7 @@
                     '',
                     'Judul: ' + (($('nk-title').value || '').trim() || '-'),
                     'Genre: ' + ($('nk-h-genre').value || '-'),
-                    'Durasi: ' + minutes + ' menit (' + sceneOf(minutes) + ' scene)',
+                    'Durasi: ' + minutes + ' menit',
                     'Rasio: ' + (ratio ? ratio.label : '-'),
                     'Tipe Karakter: ' + ($('nk-h-character').value || '-') + ' (' + count + ' karakter)',
                     'Bahasa Dialog: ' + ($('nk-h-language').value || '-'),
@@ -720,7 +704,7 @@
                     'Nama: ' + (($('nk-name').value || '').trim() || '-'),
                     'WhatsApp: ' + (($('nk-wa').value || '').trim() || '-'),
                     '',
-                    'Estimasi biaya naskah: ' + rupiah(minutes * NASKAH_RATE)
+                    'Estimasi biaya naskah: ' + rupiah(naskahPrice(minutes))
                 ].join('\n');
                 openWhatsApp(msg);
             });
