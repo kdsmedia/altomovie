@@ -1128,7 +1128,7 @@
             if (ctx.state === 'running') playPending();
             else ctx.resume().then(playPending).catch(() => {});
         }
-        ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
+        ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => {
             document.addEventListener(ev, unlockNotifAudio, { passive: true });
         });
 
