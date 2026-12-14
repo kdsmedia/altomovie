@@ -1036,6 +1036,8 @@
                 const ratio = state.orientation === 'LANDSKAP' ? '16:9' : '9:16';
                 const msg = [
                     '========================',
+                    state.category === 'DRAMA' ? 'PESANAN DRAMA' : 'PESANAN BIOSKOP',
+                    '========================',
                     'Standar Produksi: ' + state.category,
                     'Rasio Layar: ' + state.orientation + ' (' + ratio + ')',
                     'Durasi: ' + state.minutes + ' menit (' + sceneOf(state.minutes) + ' scene)',
@@ -1058,6 +1060,8 @@
                 const count = Number($('nk-character-count').value) || 0;
                 const ratio = RATIOS.find((r) => r.value === $('nk-h-ratio').value);
                 const msg = [
+                    '========================',
+                    'PESANAN NASKAH',
                     '========================',
                     'Judul: ' + (($('nk-title').value || '').trim() || '-'),
                     'Genre: ' + ($('nk-h-genre').value || '-'),
