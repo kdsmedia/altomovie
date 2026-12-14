@@ -60,7 +60,7 @@
         }
         .toast-in { animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
         .toast-out { animation: toastOut 0.3s ease-in forwards; }
-        .toast-progress { animation: toastProgress 4.2s linear forwards; }
+        .toast-progress { animation: toastProgress 5s linear forwards; }
         @media (prefers-reduced-motion: reduce) {
             .promo-overlay, .promo-card { animation: none; }
             .toast-in, .toast-out, .toast-progress { animation: none; }
@@ -1246,6 +1246,9 @@
             { n: '0851xxxxxx38', p: 'Paket 15 Menit', t: '9 menit lalu' }
         ];
         const NOTIF_OFF_KEY = 'altomedia_notif_off';
+        const NOTIF_MIN_DELAY = 15000;
+        const NOTIF_MAX_DELAY = 25000;
+        const NOTIF_VISIBLE_MS = 5000;
         const orderToast = $('order-toast');
         let orderNotifIndex = 0;
         let orderNotifTimer = null;
@@ -1268,7 +1271,7 @@
                 progress.classList.add('toast-progress');
             }
             clearTimeout(orderNotifHideTimer);
-            orderNotifHideTimer = setTimeout(hideOrderNotif, 4200);
+            orderNotifHideTimer = setTimeout(hideOrderNotif, NOTIF_VISIBLE_MS);
         }
         function hideOrderNotif() {
             if (!orderToast || orderToast.classList.contains('hidden')) return;
@@ -1280,19 +1283,23 @@
             }, 300);
         }
         function stopOrderNotifs() {
-            clearInterval(orderNotifTimer);
+            clearTimeout(orderNotifTimer);
             orderNotifTimer = null;
             clearTimeout(orderNotifHideTimer);
             hideOrderNotif();
+        }
+        function scheduleOrderNotif(delay) {
+            clearTimeout(orderNotifTimer);
+            orderNotifTimer = setTimeout(() => {
+                showOrderNotif();
+                scheduleOrderNotif(NOTIF_MIN_DELAY + Math.random() * (NOTIF_MAX_DELAY - NOTIF_MIN_DELAY));
+            }, delay);
         }
         if (orderToast) {
             let notifOff = false;
             try { notifOff = sessionStorage.getItem(NOTIF_OFF_KEY) === '1'; } catch (e) {}
             if (!notifOff) {
-                setTimeout(() => {
-                    showOrderNotif();
-                    orderNotifTimer = setInterval(showOrderNotif, 5000);
-                }, 5000);
+                scheduleOrderNotif(10000);
             }
             if ($('toast-close')) {
                 $('toast-close').addEventListener('click', () => {
