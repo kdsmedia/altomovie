@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALTOMEDIA — Rumah Produksi Film &amp; Drama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            touch-action: pan-x pan-y;
+        }
+        *::-webkit-scrollbar {
+            display: none;
+        }
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+            overflow-x: hidden;
+            touch-action: pan-x pan-y;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-500 selection:text-zinc-950">
+
+    <!-- Header Simpel -->
+    <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-900">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-amber-500 text-zinc-950 flex items-center justify-center font-black text-sm">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <span class="font-extrabold tracking-wider text-sm sm:text-base text-white">ALTOMEDIA</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-400">
+                <a href="#katalog" class="hover:text-white transition-colors">Paket Durasi</a>
+                <a href="#booking" class="hover:text-white transition-colors">Booking Film</a>
+                <a href="#naskah" class="hover:text-white transition-colors">Jasa Naskah</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button type="button" id="open-showreel" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 transition-colors">
+                    Showreel
+                </button>
+                <a href="#booking" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition-colors">
+                    Booking
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Simpel -->
+    <section class="relative overflow-hidden border-b border-zinc-900">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80" alt="ALTOMEDIA Cinema Production" class="absolute inset-0 w-full h-full object-cover opacity-25">
+        <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/70 via-zinc-950/85 to-zinc-950"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 py-12 sm:py-16">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-3">
+                Rumah Produksi Film &amp; Drama
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white max-w-2xl leading-tight">
+                Produksi Film, Drama &amp; Naskah Sinematik Terukur.
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2.5 max-w-xl leading-relaxed">
+                1 menit = 6 scene / 10 detik. Pilih standar produksi, rasio layar, durasi 1–120 menit, bahasa dialog, tipe sinematografi, dan tipe karakter sesuai kebutuhan proyek Anda.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                <a href="#katalog" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition-colors">
+                    Lihat Pilihan Durasi
+                </a>
+                <a href="#naskah" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 transition-colors">
+                    Jasa Pembuat Naskah
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Minicard 1:1 -->
+    <section id="katalog" class="max-w-6xl mx-auto px-4 py-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white">Pilihan Skala Durasi Produksi</h2>
+                <p class="text-xs text-zinc-400">Klik salah satu blok 1:1 untuk menyinkronkan durasi ke formulir booking.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex rounded-xl bg-zinc-900 p-1 border border-zinc-800">
+                    <button type="button" data-cat="BIOSKOP" class="cat-prod-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-500 text-zinc-950 transition-all">BIOSKOP</button>
+                    <button type="button" data-cat="DRAMA" class="cat-prod-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">DRAMA</button>
+                </div>
+                <div class="inline-flex rounded-xl bg-zinc-900 p-1 border border-zinc-800">
+                    <button type="button" data-ori="LANDSKAP" class="ori-prod-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-500 text-zinc-950 transition-all">LANDSKAP</button>
+                    <button type="button" data-ori="POTRET" class="ori-prod-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">POTRET</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="product-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Formulir Booking Produksi Film / Drama -->
+    <section id="booking" class="max-w-6xl mx-auto px-4 py-10 border-t border-zinc-900">
+        <div class="rounded-2xl bg-zinc-900/50 border border-zinc-800/90 p-5 sm:p-7">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-zinc-800">
+                <div>
+                    <span id="checkout-badge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-2">
+                        BIOSKOP • LANDSKAP • 90 SCENE (@10D)
+                    </span>
+                    <h2 id="checkout-title" class="text-lg sm:text-xl font-extrabold text-white">Bioskop Landskap (16:9) — 15 Menit</h2>
+                    <p id="checkout-desc" class="text-xs text-zinc-400 mt-1"></p>
+                </div>
+                <div class="md:text-right shrink-0">
+                    <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Estimasi Biaya</div>
+                    <div id="checkout-price" class="text-xl sm:text-2xl font-black text-amber-400">Rp 337.500</div>
+                </div>
+            </div>
+
+            <form id="booking-form" class="space-y-4">
+                <!-- ... existing code ... -->
+                    <!-- Hidden inputs untuk sinkronisasi form produksi -->
+                    <input type="hidden" id="form-category" value="BIOSKOP">
+                    <input type="hidden" id="form-orientation" value="LANDSKAP">
+                    <input type="hidden" id="form-minutes" value="15">
+                    <input type="hidden" id="form-language" value="Bahasa Indonesia">
+                    <input type="hidden" id="form-cinematography" value="Noir & Chiaroscuro">
+                    <input type="hidden" id="form-character" value="Live-Action Realistis">
+
+                    <!-- Dropdown 1: Kategori Produksi Film/Drama -->
+                    <div class="relative custom-dd sm:col-span-2" data-dd="category">
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Standar Produksi</label>
+                        <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-solid fa-film text-amber-500 text-xs dd-icon shrink-0"></i>
+                                <span class="dd-label truncate">BIOSKOP</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                        </button>
+                        <div class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1">
+                            <button type="button" data-value="BIOSKOP" class="dd-option w-full px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
+                                <span>BIOSKOP</span>
+                                <i class="fa-solid fa-check text-[10px] dd-check hidden"></i>
+                            </button>
+                            <button type="button" data-value="DRAMA" class="dd-option w-full px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
+                                <span>DRAMA</span>
+                                <i class="fa-solid fa-check text-[10px] dd-check hidden"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown 2: Rasio Layar -->
+                    <div class="relative custom-dd sm:col-span-2" data-dd="orientation">
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Rasio Layar</label>
+                        <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-solid fa-crop-simple text-amber-500 text-xs dd-icon shrink-0"></i>
+                                <span class="dd-label truncate">LANDSKAP</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                        </button>
+                        <div class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1">
+                            <button type="button" data-value="LANDSKAP" class="dd-option w-full px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
+                                <span>LANDSKAP (16:9)</span>
+                                <i class="fa-solid fa-check text-[10px] dd-check hidden"></i>
+                            </button>
+                            <button type="button" data-value="POTRET" class="dd-option w-full px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
+                                <span>POTRET (9:16)</span>
+                                <i class="fa-solid fa-check text-[10px] dd-check hidden"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown 3: Durasi -->
+                    <div class="relative custom-dd sm:col-span-2" data-dd="minutes">
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Durasi Produksi</label>
+                        <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-regular fa-clock text-amber-500 text-xs dd-icon shrink-0"></i>
+                                <span class="dd-label truncate">15 Menit</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                        </button>
+                        <div id="dd-minutes-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Dropdown 4: Bahasa Dialog (20 Bahasa) -->
+                    <div class="relative custom-dd sm:col-span-2" data-dd="language">
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Bahasa Dialog (20 Bahasa)</label>
+                        <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-solid fa-language text-amber-500 text-xs dd-icon shrink-0"></i>
+                                <span class="dd-label truncate">Bahasa Indonesia</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                        </button>
+                        <div id="dd-language-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;">
+                            <!-- Diisi otomatis oleh JavaScript (20 Bahasa) -->
+                        </div>
+                    </div>
+
+                    <!-- Dropdown 5: Tipe Sinematografi / Tipe Film (20 Tipe) -->
+<!-- ... existing code ... -->
+                    <div class="relative custom-dd sm:col-span-3" data-dd="script-cinematography">
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Sinematografi Naskah (20 Tipe)</label>
+                        <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-solid fa-clapperboard text-amber-500 text-xs dd-icon shrink-0"></i>
+                                <span class="dd-label truncate">Noir &amp; Chiaroscuro</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                        </button>
+                        <div id="dd-script-cinematography-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;">
+                            <!-- Diisi otomatis oleh JavaScript (20 Tipe Sinematografi) -->
+                        </div>
+                    </div>
+
+                    <div class="relative custom-dd sm:col-span-3" data-dd="script-character">
+                        <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Karakter Naskah (20 Tipe)</label>
+                        <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-solid fa-masks-theater text-amber-500 text-xs dd-icon shrink-0"></i>
+                                <span class="dd-label truncate">Live-Action Realistis</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                        </button>
+                        <div id="dd-script-character-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;">
+                            <!-- Diisi otomatis oleh JavaScript (20 Tipe Karakter) -->
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="script-brief" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">
+                        Ide Cerita / Catatan Naskah <span class="text-zinc-500 normal-case font-normal">(Opsional — naskah/materi panjang diminta via WhatsApp)</span>
+                    </label>
+                    <textarea id="script-brief" rows="2" placeholder="Opsional: tulis ide singkat naskah (file PDF/TXT atau teks panjang akan diminta via WhatsApp)..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Ajukan Jasa Pembuat Naskah ke WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Simpel -->
+<!-- ... existing code ... -->
