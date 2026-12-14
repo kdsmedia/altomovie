@@ -1035,8 +1035,7 @@
                 e.preventDefault();
                 const ratio = state.orientation === 'LANDSKAP' ? '16:9' : '9:16';
                 const msg = [
-                    'Halo ALTOMEDIA, saya ingin booking produksi film/drama.',
-                    '',
+                    '========================',
                     'Standar Produksi: ' + state.category,
                     'Rasio Layar: ' + state.orientation + ' (' + ratio + ')',
                     'Durasi: ' + state.minutes + ' menit (' + sceneOf(state.minutes) + ' scene)',
@@ -1044,8 +1043,9 @@
                     'Tipe Sinematografi: ' + ($('form-cinematography').value || '-'),
                     'Tipe Karakter: ' + ($('form-character').value || '-'),
                     'Ide/Catatan: ' + (($('script-brief') && $('script-brief').value.trim()) || '-'),
-                    '',
-                    'Estimasi biaya: ' + rupiah(bookingPrice(state.minutes))
+                    '========================',
+                    'Total: ' + rupiah(bookingPrice(state.minutes)).replace('Rp ', 'Rp. '),
+                    '========================'
                 ].join('\n');
                 openWhatsApp(msg);
             });
@@ -1058,8 +1058,7 @@
                 const count = Number($('nk-character-count').value) || 0;
                 const ratio = RATIOS.find((r) => r.value === $('nk-h-ratio').value);
                 const msg = [
-                    'Halo ALTOMEDIA, saya ingin memesan Jasa Pembuatan Naskah.',
-                    '',
+                    '========================',
                     'Judul: ' + (($('nk-title').value || '').trim() || '-'),
                     'Genre: ' + ($('nk-h-genre').value || '-'),
                     'Durasi: ' + minutes + ' menit',
@@ -1069,11 +1068,11 @@
                     'Bahasa Dialog: ' + ($('nk-h-language').value || '-'),
                     'Tipe Sinematografi: ' + ($('nk-h-cinematography').value || '-'),
                     'Ide/Sinopsis: ' + (($('nk-synopsis').value || '').trim() || '-'),
-                    '',
                     'Nama: ' + (($('nk-name').value || '').trim() || '-'),
                     'WhatsApp: ' + (($('nk-wa').value || '').trim() || '-'),
-                    '',
-                    'Estimasi biaya naskah: ' + rupiah(naskahPrice(minutes))
+                    '========================',
+                    'Total: ' + rupiah(naskahPrice(minutes)).replace('Rp ', 'Rp. '),
+                    '========================'
                 ].join('\n');
                 openWhatsApp(msg);
             });
