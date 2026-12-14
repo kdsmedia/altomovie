@@ -25,6 +25,17 @@
             overflow-x: hidden;
             touch-action: pan-x pan-y;
         }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5rem;
+        }
+        select, option {
+            color-scheme: dark;
+        }
+        select option {
+            background-color: #18181b;
+            color: #fafafa;
+        }
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-500 selection:text-zinc-950">
@@ -125,7 +136,6 @@
             </div>
 
             <form id="booking-form" class="space-y-4">
-                <!-- ... existing code ... -->
                     <!-- Hidden inputs untuk sinkronisasi form produksi -->
                     <input type="hidden" id="form-category" value="BIOSKOP">
                     <input type="hidden" id="form-orientation" value="LANDSKAP">
@@ -134,6 +144,7 @@
                     <input type="hidden" id="form-cinematography" value="Noir & Chiaroscuro">
                     <input type="hidden" id="form-character" value="Live-Action Realistis">
 
+                    <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
                     <!-- Dropdown 1: Kategori Produksi Film/Drama -->
                     <div class="relative custom-dd sm:col-span-2" data-dd="category">
                         <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Standar Produksi</label>
@@ -209,7 +220,6 @@
                     </div>
 
                     <!-- Dropdown 5: Tipe Sinematografi / Tipe Film (20 Tipe) -->
-<!-- ... existing code ... -->
                     <div class="relative custom-dd sm:col-span-3" data-dd="script-cinematography">
                         <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Sinematografi Naskah (20 Tipe)</label>
                         <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
@@ -248,11 +258,515 @@
 
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
                     <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>Ajukan Jasa Pembuat Naskah ke WhatsApp</span>
+                    <span>Ajukan Booking Produksi ke WhatsApp</span>
                 </button>
             </form>
         </div>
     </section>
 
-    <!-- Footer Simpel -->
-<!-- ... existing code ... -->
+    <!-- Jasa Pembuatan Naskah -->
+    <section id="naskah" class="max-w-6xl mx-auto px-4 py-10 border-t border-zinc-900">
+        <div class="mb-6">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-3">
+                Jasa Pembuatan Naskah
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">Naskah Sinematik, Terukur per Menit</h2>
+            <p class="text-xs text-zinc-400 mt-1.5 max-w-2xl leading-relaxed">
+                1 menit = 6 scene / 10 detik. Lengkapi genre, durasi, karakter, rasio layar, bahasa dialog, dan tipe sinematografi. Tim kami menyusun naskah siap produksi.
+            </p>
+        </div>
+
+        <form id="naskah-form" class="rounded-2xl bg-zinc-900/50 border border-zinc-800/90 p-5 sm:p-7">
+            <input type="hidden" id="nk-h-genre" value="Drama">
+            <input type="hidden" id="nk-h-duration" value="15">
+            <input type="hidden" id="nk-h-ratio" value="LANDSKAP">
+            <input type="hidden" id="nk-h-character" value="Live-Action Realistis">
+            <input type="hidden" id="nk-h-language" value="Bahasa Indonesia">
+            <input type="hidden" id="nk-h-cinematography" value="Noir &amp; Chiaroscuro">
+
+            <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+                <!-- Genre -->
+                <div class="relative custom-dd sm:col-span-2" data-dd="nk-genre" data-target="nk-h-genre">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Genre</label>
+                    <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-solid fa-masks-theater text-amber-500 text-xs dd-icon shrink-0"></i>
+                            <span class="dd-label truncate">Drama</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                    </button>
+                    <div id="nk-genre-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
+                </div>
+
+                <!-- Durasi -->
+                <div class="relative custom-dd sm:col-span-2" data-dd="nk-duration" data-target="nk-h-duration">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Durasi (Menit)</label>
+                    <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-regular fa-clock text-amber-500 text-xs dd-icon shrink-0"></i>
+                            <span class="dd-label truncate">15 Menit</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                    </button>
+                    <div id="nk-duration-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
+                </div>
+
+                <!-- Rasio -->
+                <div class="relative custom-dd sm:col-span-2" data-dd="nk-ratio" data-target="nk-h-ratio">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Rasio Layar</label>
+                    <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-solid fa-crop-simple text-amber-500 text-xs dd-icon shrink-0"></i>
+                            <span class="dd-label truncate">Landskap (16:9)</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                    </button>
+                    <div id="nk-ratio-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
+                </div>
+
+                <!-- Tipe Karakter -->
+                <div class="relative custom-dd sm:col-span-3" data-dd="nk-character" data-target="nk-h-character">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Karakter</label>
+                    <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-solid fa-users text-amber-500 text-xs dd-icon shrink-0"></i>
+                            <span class="dd-label truncate">Live-Action Realistis</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                    </button>
+                    <div id="nk-character-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
+                </div>
+
+                <!-- Jumlah Karakter -->
+                <div class="sm:col-span-3">
+                    <label for="nk-character-count" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Jumlah Karakter</label>
+                    <input type="number" id="nk-character-count" min="1" max="50" value="3" class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- Bahasa -->
+                <div class="relative custom-dd sm:col-span-3" data-dd="nk-language" data-target="nk-h-language">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Bahasa Dialog</label>
+                    <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-solid fa-language text-amber-500 text-xs dd-icon shrink-0"></i>
+                            <span class="dd-label truncate">Bahasa Indonesia</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                    </button>
+                    <div id="nk-language-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
+                </div>
+
+                <!-- Sinematografi -->
+                <div class="relative custom-dd sm:col-span-3" data-dd="nk-cinematography" data-target="nk-h-cinematography">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Tipe Sinematografi</label>
+                    <button type="button" class="dd-trigger w-full px-3.5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-solid fa-clapperboard text-amber-500 text-xs dd-icon shrink-0"></i>
+                            <span class="dd-label truncate">Noir &amp; Chiaroscuro</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 transition-transform duration-200 dd-arrow shrink-0"></i>
+                    </button>
+                    <div id="nk-cinematography-menu" class="dd-menu hidden absolute left-0 right-0 mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/80 p-1.5 space-y-1" style="scrollbar-width: none;"></div>
+                </div>
+
+                <!-- Judul -->
+                <div class="sm:col-span-6">
+                    <label for="nk-title" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Judul Proyek <span class="text-zinc-500 normal-case font-normal">(Opsional)</span></label>
+                    <input type="text" id="nk-title" placeholder="Contoh: Senja di Ujung Kota" class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs sm:text-sm placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- Sinopsis -->
+                <div class="sm:col-span-6">
+                    <label for="nk-synopsis" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Ide Cerita / Sinopsis <span class="text-zinc-500 normal-case font-normal">(Opsional)</span></label>
+                    <textarea id="nk-synopsis" rows="3" placeholder="Tulis ide cerita singkat. Materi panjang (PDF/TXT) dapat dikirim via WhatsApp..." class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs sm:text-sm placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
+                </div>
+
+                <!-- Nama -->
+                <div class="sm:col-span-3">
+                    <label for="nk-name" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Nama</label>
+                    <input type="text" id="nk-name" placeholder="Nama Anda" class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs sm:text-sm placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="sm:col-span-3">
+                    <label for="nk-wa" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">Nomor WhatsApp</label>
+                    <input type="tel" id="nk-wa" inputmode="tel" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs sm:text-sm placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+            </div>
+
+            <!-- Ringkasan otomatis -->
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="rounded-xl bg-zinc-950/60 border border-zinc-800 px-4 py-3">
+                    <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Jumlah Scene</div>
+                    <div id="nk-scene" class="text-base font-black text-white mt-0.5">90</div>
+                </div>
+                <div class="rounded-xl bg-zinc-950/60 border border-zinc-800 px-4 py-3">
+                    <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Durasi</div>
+                    <div id="nk-dur-label" class="text-base font-black text-white mt-0.5">15 Menit</div>
+                </div>
+                <div class="rounded-xl bg-zinc-950/60 border border-zinc-800 px-4 py-3">
+                    <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Karakter</div>
+                    <div id="nk-char-label" class="text-base font-black text-white mt-0.5">3</div>
+                </div>
+                <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3">
+                    <div class="text-[10px] uppercase tracking-wider text-amber-400/80 font-semibold">Estimasi Biaya Naskah</div>
+                    <div id="nk-price" class="text-base font-black text-amber-400 mt-0.5">Rp 225.000</div>
+                </div>
+            </div>
+
+            <button type="submit" class="mt-4 w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Ajukan Jasa Pembuatan Naskah ke WhatsApp</span>
+            </button>
+            <p class="text-[10px] text-zinc-500 mt-2 text-center">Estimasi otomatis. Konfirmasi akhir dan materi panjang via WhatsApp.</p>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-amber-500 text-zinc-950 flex items-center justify-center font-black text-sm">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <div>
+                    <div class="font-extrabold tracking-wider text-sm text-white">ALTOMEDIA</div>
+                    <div class="text-[10px] text-zinc-500">Rumah Produksi Film &amp; Drama</div>
+                </div>
+            </div>
+            <nav class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-zinc-400">
+                <a href="#katalog" class="hover:text-white transition-colors">Paket Durasi</a>
+                <a href="#booking" class="hover:text-white transition-colors">Booking Film</a>
+                <a href="#naskah" class="hover:text-white transition-colors">Jasa Naskah</a>
+            </nav>
+            <p class="text-[10px] text-zinc-600">© <span id="year"></span> ALTOMEDIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Showreel -->
+    <div id="showreel-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-3xl rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
+            <button type="button" id="close-showreel" class="absolute top-2 right-2 z-10 w-9 h-9 rounded-lg bg-zinc-950/80 border border-zinc-700 text-zinc-200 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="showreel-body" class="aspect-video w-full flex items-center justify-center bg-zinc-950"></div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        'use strict';
+
+        // Isi nomor WhatsApp bisnis, contoh: '6281234567890'. Kosong = buka WhatsApp lalu pilih kontak.
+        const WA_NUMBER = '';
+
+        const DURATIONS = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120];
+        const GENRES = ['Drama', 'Aksi', 'Horor', 'Komedi', 'Romantis', 'Thriller', 'Misteri', 'Sci-Fi', 'Fantasi', 'Petualangan', 'Dokumenter', 'Biografi', 'Sejarah', 'Perang', 'Olahraga', 'Musikal', 'Animasi', 'Keluarga', 'Religi', 'Satire'];
+        const CHARACTER_TYPES = ['Live-Action Realistis', 'Antihero', 'Protagonis Klasik', 'Antagonis Cerdik', 'Karakter Kompleks', 'Femme Fatale', 'Mentor Bijak', 'Sahabat Setia', 'Rival Ambisius', 'Underdog', 'Villain Psikopatik', 'Pahlawan Tragis', 'Komedian Relief', 'Detektif Jenius', 'Penjahat Simpatik', 'Karakter Anak', 'Karakter Senior', 'Pasangan Romantis', 'Karakter Misterius', 'Karakter Supernatural'];
+        const LANGUAGES = ['Bahasa Indonesia', 'Bahasa Inggris', 'Bahasa Jawa', 'Bahasa Sunda', 'Bahasa Bali', 'Bahasa Batak', 'Bahasa Minang', 'Bahasa Bugis', 'Bahasa Banjar', 'Bahasa Madura', 'Bahasa Betawi', 'Bahasa Palembang', 'Bahasa Aceh', 'Bahasa Lampung', 'Bahasa Papua', 'Bahasa Dayak', 'Bahasa Toraja', 'Bahasa Nias', 'Bahasa Tionghoa', 'Bahasa Arab'];
+        const CINEMATOGRAPHY = ['Noir & Chiaroscuro', 'Sinematik Natural', 'Neon Cyberpunk', 'Vintage 35mm', 'Dokumenter Handheld', 'Epic Wide Shot', 'Close-up Intim', 'High Contrast B&W', 'Golden Hour', 'Tone Pastel', 'Horor Gelap', 'Aksi Dinamis', 'Musikal Berwarna', 'Sci-Fi Futuristik', 'Fantasi Surealis', 'Drama Minimalis', 'Romantis Lembut', 'Thriller Tegang', 'Western Klasik', 'Animasi Stylized'];
+        const RATIOS = [
+            { value: 'LANDSKAP', label: 'Landskap (16:9)' },
+            { value: 'POTRET', label: 'Potret (9:16)' },
+            { value: 'PERSEGI', label: 'Persegi (1:1)' }
+        ];
+
+        const BOOKING_RATE = 22500;
+        const NASKAH_RATE = 15000;
+
+        const $ = (id) => document.getElementById(id);
+        const rupiah = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
+        const sceneOf = (m) => (Number(m) || 0) * 6;
+
+        const bookingTargets = {
+            category: 'form-category',
+            orientation: 'form-orientation',
+            minutes: 'form-minutes',
+            language: 'form-language',
+            'script-cinematography': 'form-cinematography',
+            'script-character': 'form-character'
+        };
+
+        function populateMenu(menu, items) {
+            if (!menu) return;
+            menu.innerHTML = '';
+            items.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'dd-option w-full px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors';
+                btn.dataset.value = item.value;
+                btn.innerHTML = '<span class="truncate">' + item.label + '</span><i class="fa-solid fa-check text-[10px] dd-check hidden"></i>';
+                menu.appendChild(btn);
+            });
+        }
+
+        function displayLabel(key, value) {
+            if (key === 'minutes' || key === 'nk-duration') return value + ' Menit';
+            if (key === 'orientation' || key === 'nk-ratio') {
+                const r = RATIOS.find((x) => x.value === value);
+                return r ? r.label : value;
+            }
+            return value;
+        }
+
+        function targetInput(dd) {
+            const id = dd.dataset.target || bookingTargets[dd.dataset.dd];
+            return id ? $(id) : null;
+        }
+
+        function selectOption(dd, value) {
+            const labelEl = dd.querySelector('.dd-label');
+            if (labelEl) labelEl.textContent = displayLabel(dd.dataset.dd, value);
+            dd.querySelectorAll('.dd-option').forEach((o) => {
+                const active = o.dataset.value === value;
+                o.classList.toggle('text-amber-400', active);
+                const c = o.querySelector('.dd-check');
+                if (c) c.classList.toggle('hidden', !active);
+            });
+            const input = targetInput(dd);
+            if (input) {
+                input.value = value;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        }
+
+        function closeAllMenus() {
+            document.querySelectorAll('.custom-dd .dd-menu').forEach((m) => m.classList.add('hidden'));
+            document.querySelectorAll('.custom-dd .dd-arrow').forEach((a) => a.classList.remove('rotate-180'));
+        }
+
+        document.querySelectorAll('.custom-dd').forEach((dd) => {
+            const trigger = dd.querySelector('.dd-trigger');
+            const menu = dd.querySelector('.dd-menu');
+            const arrow = dd.querySelector('.dd-arrow');
+            if (!trigger || !menu) return;
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const willOpen = menu.classList.contains('hidden');
+                closeAllMenus();
+                if (willOpen) {
+                    menu.classList.remove('hidden');
+                    if (arrow) arrow.classList.add('rotate-180');
+                }
+            });
+            menu.addEventListener('click', (e) => {
+                const opt = e.target.closest('.dd-option');
+                if (!opt) return;
+                e.stopPropagation();
+                selectOption(dd, opt.dataset.value);
+                closeAllMenus();
+            });
+        });
+        document.addEventListener('click', closeAllMenus);
+
+        // Populate dropdown menus
+        populateMenu($('dd-minutes-menu'), DURATIONS.map((m) => ({ value: String(m), label: m + ' Menit' })));
+        populateMenu($('dd-language-menu'), LANGUAGES.map((l) => ({ value: l, label: l })));
+        populateMenu($('dd-script-cinematography-menu'), CINEMATOGRAPHY.map((c) => ({ value: c, label: c })));
+        populateMenu($('dd-script-character-menu'), CHARACTER_TYPES.map((c) => ({ value: c, label: c })));
+        populateMenu($('nk-genre-menu'), GENRES.map((g) => ({ value: g, label: g })));
+        populateMenu($('nk-duration-menu'), DURATIONS.map((m) => ({ value: String(m), label: m + ' Menit' })));
+        populateMenu($('nk-ratio-menu'), RATIOS.map((r) => ({ value: r.value, label: r.label })));
+        populateMenu($('nk-character-menu'), CHARACTER_TYPES.map((c) => ({ value: c, label: c })));
+        populateMenu($('nk-language-menu'), LANGUAGES.map((l) => ({ value: l, label: l })));
+        populateMenu($('nk-cinematography-menu'), CINEMATOGRAPHY.map((c) => ({ value: c, label: c })));
+
+        // Booking state
+        const state = { category: 'BIOSKOP', orientation: 'LANDSKAP', minutes: 15 };
+
+        function updateCheckout() {
+            const catLabel = state.category === 'BIOSKOP' ? 'Bioskop' : 'Drama';
+            const oriLabel = state.orientation === 'LANDSKAP' ? 'Landskap' : 'Potret';
+            const ratio = state.orientation === 'LANDSKAP' ? '16:9' : '9:16';
+            if ($('checkout-badge')) $('checkout-badge').textContent = state.category + ' • ' + state.orientation + ' • ' + sceneOf(state.minutes) + ' SCENE (@10D)';
+            if ($('checkout-title')) $('checkout-title').textContent = catLabel + ' ' + oriLabel + ' (' + ratio + ') — ' + state.minutes + ' Menit';
+            if ($('checkout-price')) $('checkout-price').textContent = rupiah(state.minutes * BOOKING_RATE);
+            if ($('checkout-desc')) $('checkout-desc').textContent = sceneOf(state.minutes) + ' scene • ' + state.minutes + ' menit • ±' + Math.round(state.minutes * 60) + ' detik tayang';
+        }
+
+        function updateToggles() {
+            document.querySelectorAll('.cat-prod-btn').forEach((b) => {
+                const on = b.dataset.cat === state.category;
+                b.classList.toggle('bg-amber-500', on);
+                b.classList.toggle('text-zinc-950', on);
+                b.classList.toggle('text-zinc-400', !on);
+            });
+            document.querySelectorAll('.ori-prod-btn').forEach((b) => {
+                const on = b.dataset.ori === state.orientation;
+                b.classList.toggle('bg-amber-500', on);
+                b.classList.toggle('text-zinc-950', on);
+                b.classList.toggle('text-zinc-400', !on);
+            });
+        }
+
+        function renderCatalog() {
+            const grid = $('product-catalog-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            DURATIONS.forEach((m) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'group aspect-square rounded-xl bg-zinc-900 border border-zinc-800 hover:border-amber-500 p-3 flex flex-col justify-between text-left transition-all';
+                card.innerHTML =
+                    '<div class="flex items-center justify-between">' +
+                        '<span class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">' + state.category + '</span>' +
+                        '<i class="fa-solid fa-film text-amber-500/70 text-xs"></i>' +
+                    '</div>' +
+                    '<div>' +
+                        '<div class="text-xl font-black text-white leading-none">' + m + '<span class="text-[10px] font-semibold text-zinc-400"> mnt</span></div>' +
+                        '<div class="text-[10px] text-zinc-500 mt-0.5">' + sceneOf(m) + ' scene</div>' +
+                    '</div>' +
+                    '<div class="text-[11px] font-bold text-amber-400">' + rupiah(m * BOOKING_RATE) + '</div>';
+                card.addEventListener('click', () => {
+                    state.minutes = m;
+                    const dd = document.querySelector('.custom-dd[data-dd="minutes"]');
+                    if (dd) selectOption(dd, String(m)); else updateCheckout();
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.cat-prod-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+                state.category = b.dataset.cat;
+                updateToggles();
+                const dd = document.querySelector('.custom-dd[data-dd="category"]');
+                if (dd) selectOption(dd, state.category);
+                renderCatalog();
+                updateCheckout();
+            });
+        });
+        document.querySelectorAll('.ori-prod-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+                state.orientation = b.dataset.ori;
+                updateToggles();
+                const dd = document.querySelector('.custom-dd[data-dd="orientation"]');
+                if (dd) selectOption(dd, state.orientation);
+                updateCheckout();
+            });
+        });
+
+        ['form-category', 'form-orientation', 'form-minutes'].forEach((id) => {
+            const el = $(id);
+            if (!el) return;
+            el.addEventListener('change', () => {
+                if (id === 'form-category') state.category = el.value;
+                if (id === 'form-orientation') state.orientation = el.value;
+                if (id === 'form-minutes') state.minutes = Number(el.value) || 0;
+                updateToggles();
+                if (id === 'form-category') renderCatalog();
+                updateCheckout();
+            });
+        });
+
+        function updateNaskah() {
+            const minutes = Number($('nk-h-duration').value) || 0;
+            const count = Number($('nk-character-count').value) || 0;
+            if ($('nk-scene')) $('nk-scene').textContent = sceneOf(minutes);
+            if ($('nk-dur-label')) $('nk-dur-label').textContent = minutes + ' Menit';
+            if ($('nk-char-label')) $('nk-char-label').textContent = count;
+            if ($('nk-price')) $('nk-price').textContent = rupiah(minutes * NASKAH_RATE);
+        }
+        if ($('nk-h-duration')) $('nk-h-duration').addEventListener('change', updateNaskah);
+        if ($('nk-character-count')) {
+            $('nk-character-count').addEventListener('input', updateNaskah);
+            $('nk-character-count').addEventListener('change', updateNaskah);
+        }
+
+        function openWhatsApp(text) {
+            const base = WA_NUMBER ? 'https://wa.me/' + WA_NUMBER : 'https://wa.me/';
+            window.open(base + '?text=' + encodeURIComponent(text), '_blank');
+        }
+
+        if ($('booking-form')) {
+            $('booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const ratio = state.orientation === 'LANDSKAP' ? '16:9' : '9:16';
+                const msg = [
+                    'Halo ALTOMEDIA, saya ingin booking produksi film/drama.',
+                    '',
+                    'Standar Produksi: ' + state.category,
+                    'Rasio Layar: ' + state.orientation + ' (' + ratio + ')',
+                    'Durasi: ' + state.minutes + ' menit (' + sceneOf(state.minutes) + ' scene)',
+                    'Bahasa Dialog: ' + ($('form-language').value || '-'),
+                    'Tipe Sinematografi: ' + ($('form-cinematography').value || '-'),
+                    'Tipe Karakter: ' + ($('form-character').value || '-'),
+                    'Ide/Catatan: ' + (($('script-brief') && $('script-brief').value.trim()) || '-'),
+                    '',
+                    'Estimasi biaya: ' + rupiah(state.minutes * BOOKING_RATE)
+                ].join('\n');
+                openWhatsApp(msg);
+            });
+        }
+
+        if ($('naskah-form')) {
+            $('naskah-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const minutes = Number($('nk-h-duration').value) || 0;
+                const count = Number($('nk-character-count').value) || 0;
+                const ratio = RATIOS.find((r) => r.value === $('nk-h-ratio').value);
+                const msg = [
+                    'Halo ALTOMEDIA, saya ingin memesan Jasa Pembuatan Naskah.',
+                    '',
+                    'Judul: ' + (($('nk-title').value || '').trim() || '-'),
+                    'Genre: ' + ($('nk-h-genre').value || '-'),
+                    'Durasi: ' + minutes + ' menit (' + sceneOf(minutes) + ' scene)',
+                    'Rasio: ' + (ratio ? ratio.label : '-'),
+                    'Tipe Karakter: ' + ($('nk-h-character').value || '-') + ' (' + count + ' karakter)',
+                    'Bahasa Dialog: ' + ($('nk-h-language').value || '-'),
+                    'Tipe Sinematografi: ' + ($('nk-h-cinematography').value || '-'),
+                    'Ide/Sinopsis: ' + (($('nk-synopsis').value || '').trim() || '-'),
+                    '',
+                    'Nama: ' + (($('nk-name').value || '').trim() || '-'),
+                    'WhatsApp: ' + (($('nk-wa').value || '').trim() || '-'),
+                    '',
+                    'Estimasi biaya naskah: ' + rupiah(minutes * NASKAH_RATE)
+                ].join('\n');
+                openWhatsApp(msg);
+            });
+        }
+
+        // Initial sync
+        renderCatalog();
+        updateToggles();
+        updateCheckout();
+        updateNaskah();
+        document.querySelectorAll('.custom-dd').forEach((dd) => {
+            const input = targetInput(dd);
+            if (!input || !input.value) return;
+            const labelEl = dd.querySelector('.dd-label');
+            if (labelEl) labelEl.textContent = displayLabel(dd.dataset.dd, input.value);
+            dd.querySelectorAll('.dd-option').forEach((o) => {
+                const active = o.dataset.value === input.value;
+                o.classList.toggle('text-amber-400', active);
+                const c = o.querySelector('.dd-check');
+                if (c) c.classList.toggle('hidden', !active);
+            });
+        });
+
+        // Showreel modal
+        const modal = $('showreel-modal');
+        if (modal && $('open-showreel')) {
+            $('open-showreel').addEventListener('click', () => {
+                const body = $('showreel-body');
+                if (body && !body.dataset.filled) {
+                    body.innerHTML = '<div class="text-center px-6"><i class="fa-solid fa-film text-amber-500 text-4xl mb-3"></i><p class="text-sm font-semibold text-zinc-200">Showreel ALTOMEDIA</p><p class="text-xs text-zinc-500 mt-1 max-w-xs mx-auto">Kontak kami via WhatsApp untuk melihat showreel terbaru.</p></div>';
+                    body.dataset.filled = '1';
+                }
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+            if ($('close-showreel')) $('close-showreel').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        }
+
+        if ($('year')) $('year').textContent = new Date().getFullYear();
+    })();
+    </script>
+
+</body>
+</html>
