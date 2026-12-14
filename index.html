@@ -952,8 +952,7 @@
                     '<div class="relative">' +
                         '<div class="text-xl font-black text-white leading-none drop-shadow">' + m + '<span class="text-[10px] font-semibold text-white/70"> mnt</span></div>' +
                         '<div class="text-[10px] text-white/70 mt-0.5">' + sceneOf(m) + ' scene</div>' +
-                    '</div>' +
-                    '<div class="relative text-[11px] font-bold text-amber-400">' + rupiah(bookingPrice(m)) + '</div>';
+                    '</div>';
                 card.addEventListener('click', () => {
                     const dd = document.querySelector('.custom-dd[data-dd="minutes"]');
                     if (dd) applySelection(dd, String(m));
