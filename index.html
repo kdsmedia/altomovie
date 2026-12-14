@@ -116,7 +116,7 @@
 
             <div class="mt-6 max-w-3xl">
                 <div class="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/60">
-                    <video class="block w-full aspect-video object-cover" autoplay muted loop playsinline controls preload="metadata" poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80" aria-label="Showreel ALTOMEDIA">
+                    <video id="hero-video" class="block w-full aspect-video object-cover" autoplay muted loop playsinline controls preload="metadata" poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80" aria-label="Showreel ALTOMEDIA">
                         <source src="altomedia.mp4" type="video/mp4">
                         Browser Anda tidak mendukung pemutaran video HTML5.
                     </video>
@@ -1300,6 +1300,22 @@
                     stopOrderNotifs();
                 });
             }
+        }
+
+        // Pastikan video hero autoplay & loop
+        const heroVideo = $('hero-video');
+        if (heroVideo) {
+            heroVideo.muted = true;
+            heroVideo.loop = true;
+            const playHeroVideo = () => {
+                const p = heroVideo.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            };
+            if (heroVideo.readyState >= 2) playHeroVideo();
+            heroVideo.addEventListener('canplay', playHeroVideo);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) playHeroVideo();
+            });
         }
 
         if ($('year')) $('year').textContent = new Date().getFullYear();
