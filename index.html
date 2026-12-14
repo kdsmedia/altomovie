@@ -1084,6 +1084,54 @@
         const PROMO_WINDOW_MS = 3 * 60 * 60 * 1000;
         let promoDeadlineCache = 0;
         let promoTimerId = null;
+
+        // Bunyi notifikasi (Web Audio, tanpa file)
+        let notifAudioCtx = null;
+        let pendingPromoBeep = false;
+        function ensureNotifAudio() {
+            if (!notifAudioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                try { notifAudioCtx = new AC(); } catch (e) { return null; }
+            }
+            if (notifAudioCtx.state === 'suspended') notifAudioCtx.resume().catch(() => {});
+            return notifAudioCtx;
+        }
+        function playNotifBeep() {
+            const ctx = ensureNotifAudio();
+            if (!ctx || ctx.state !== 'running') return false;
+            const now = ctx.currentTime;
+            [0, 0.17].forEach((offset, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(i === 0 ? 880 : 1245, now + offset);
+                gain.gain.setValueAtTime(0, now + offset);
+                gain.gain.linearRampToValueAtTime(0.14, now + offset + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.13);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + offset);
+                osc.stop(now + offset + 0.15);
+            });
+            return true;
+        }
+        function unlockNotifAudio() {
+            const ctx = ensureNotifAudio();
+            if (!ctx) return;
+            const playPending = () => {
+                if (pendingPromoBeep) {
+                    pendingPromoBeep = false;
+                    playNotifBeep();
+                }
+            };
+            if (ctx.state === 'running') playPending();
+            else ctx.resume().then(playPending).catch(() => {});
+        }
+        ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
+            document.addEventListener(ev, unlockNotifAudio, { passive: true });
+        });
+
         function promoDeadline() {
             const now = Date.now();
             if (promoDeadlineCache > now) return promoDeadlineCache;
@@ -1128,6 +1176,7 @@
             promoModal.classList.add('flex');
             document.body.style.overflow = 'hidden';
             startPromoTimer();
+            if (!playNotifBeep()) pendingPromoBeep = true;
             const closeBtn = $('close-promo');
             if (closeBtn) closeBtn.focus({ preventScroll: true });
         }
@@ -1224,6 +1273,7 @@
         let orderNotifHideTimer = null;
         function showOrderNotif() {
             if (!orderToast || document.hidden) return;
+            playNotifBeep();
             const item = ORDER_NOTIFS[orderNotifIndex % ORDER_NOTIFS.length];
             orderNotifIndex++;
             const phone = $('toast-phone');
